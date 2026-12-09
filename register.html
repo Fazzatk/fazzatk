@@ -1,53 +1,118 @@
-
-
-<html lang="ar" dir="rtl"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1"> <title>إنشاء حساب | فزعتك</title>
-
-<style> body { font-family: Arial; background: #f3f7f5; margin: 0; padding: 20px; color: #174b3c; } .box { max-width: 420px; margin: 30px auto; background: white; padding: 25px; border-radius: 18px; box-shadow: 0 3px 15px #ddd; } h1 { text-align: center; color: #087653; } p { text-align: center; color: #777; } label { display: block; margin-top: 18px; } input, select { width: 100%; padding: 13px; margin-top: 8px; border: 1px solid #ddd; border-radius: 9px; box-sizing: border-box; font-size: 16px; } button { width: 100%; padding: 15px; margin-top: 25px; background: #087653; color: white; border: 0; border-radius: 10px; font-size: 17px; } a { color: #087653; } </style>
-
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>التسجيل | فزعتك</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f6f3;
+      margin: 0;
+      padding: 25px;
+    }
+    .box {
+      max-width: 420px;
+      margin: 30px auto;
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 3px 15px #ddd;
+    }
+    h2 { text-align: center; color: #087443; }
+    input, select, button {
+      width: 100%;
+      padding: 13px;
+      margin: 9px 0;
+      box-sizing: border-box;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+    button {
+      background: #087443;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    #message { text-align: center; }
+    a { color: #087443; }
+  </style>
 </head>
-
 <body>
 
 <div class="box">
+  <h2>إنشاء حساب في فزعتك</h2>
 
-<h1>فزعتك</h1>
-<p>أنشئ حسابك وابدأ معنا</p>
+  <form id="registerForm">
+    <input id="name" type="text" placeholder="الاسم الكامل" required>
 
-<form id="registerForm">
+    <input id="phone" type="tel" placeholder="رقم الجوال" required>
 
-<label>الاسم الكامل</label>
-<input type="text" id="name" required>
+    <input id="email" type="email" placeholder="البريد الإلكتروني" required>
 
-<label>رقم الجوال</label>
-<input type="tel" id="phone" required placeholder="05xxxxxxxx">
+    <input id="password" type="password" placeholder="كلمة المرور (6 أحرف على الأقل)" minlength="6" required>
 
-<label>البريد الإلكتروني</label>
-<input type="email" id="email" required>
+    <select id="accountType" required>
+      <option value="">اختر نوع الحساب</option>
+      <option value="customer">عميل</option>
+      <option value="provider">مقدم خدمة</option>
+    </select>
 
-<label>كلمة المرور</label>
-<input type="password" id="password" required minlength="8">
+    <button type="submit" id="submitBtn">إنشاء الحساب</button>
+  </form>
 
-<label>نوع الحساب</label>
-<select id="type" required>
+  <p id="message"></p>
 
-<option value="">اختر نوع الحساب</option>
-<option value="customer">عميل</option>
-<option value="provider">مقدم خدمة</option>
-</select>
-
-<button type="submit" id="submitBtn">إنشاء حساب</button>
-
-</form>
-
-<p><a href="login.html">لديك حساب؟ تسجيل الدخول</a></p>
-<p><a href="index.html">العودة للرئيسية</a></p>
-
+  <p style="text-align:center">
+    لديك حساب؟ <a href="login.html">تسجيل الدخول</a>
+  </p>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <script src="supabase.js"></script>
 
-<script> document.getElementById('registerForm').addEventListener('submit', async function(e) {  e.preventDefault();  const button = document.getElementById('submitBtn'); button.disabled = true; button.textContent = 'جاري إنشاء الحساب...';  try {  const name = document.getElementById('name').value; const phone = document.getElementById('phone').value; const email = document.getElementById('email').value; const password = document.getElementById('password').value; const type = document.getElementById('type').value;  const { data, error } = await supabaseClient.auth.signUp({ email: email, password: password, options: { data: { full_name: name, phone: phone, account_type: type } } });  if (error) throw error;  alert('تم إرسال طلب إنشاء الحساب. تحقق من بريدك الإلكتروني لتأكيد التسجيل.');  } catch (error) {  alert('حدث خطأ: ' + error.message);  } finally {  button.disabled = false; button.textContent = 'إنشاء حساب';  }  }); </script>
+<script>
+document.getElementById("registerForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
 
-</body> </html>
+  const name = document.getElementById("name").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const accountType = document.getElementById("accountType").value;
+  const message = document.getElementById("message");
+  const button = document.getElementById("submitBtn");
+
+  button.disabled = true;
+  message.textContent = "جاري إنشاء الحساب...";
+
+  try {
+    const { data, error } = await supabaseClient.auth.signUp({
+      email: email,
+      password: password,
+      options: {
+        data: {
+          full_name: name,
+          phone: phone,
+          account_type: accountType
+        }
+      }
+    });
+
+    if (error) throw error;
+
+    message.textContent = "تم إنشاء الحساب. تحقق من بريدك الإلكتروني إذا طُلب منك ذلك.";
+    message.style.color = "green";
+
+  } catch (error) {
+    message.textContent = "تعذر التسجيل: " + error.message;
+    message.style.color = "red";
+  } finally {
+    button.disabled = false;
+  }
+});
+</script>
+
+</body>
+</html>
