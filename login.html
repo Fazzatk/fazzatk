@@ -2,29 +2,113 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>تسجيل الدخول | فزعتك</title>
+
 <style>
-body{font-family:Arial;background:#f3f7f5;margin:0;padding:20px;color:#174b3c}
-.box{max-width:420px;margin:45px auto;background:white;padding:25px;border-radius:18px;box-shadow:0 3px 15px #ddd}
-h1{text-align:center;color:#087653}
-p{text-align:center;color:#777}
-input{width:100%;padding:14px;margin-top:12px;border:1px solid #ddd;border-radius:9px;box-sizing:border-box;font-size:16px}
-button{width:100%;padding:15px;margin-top:22px;background:#087653;color:white;border:0;border-radius:10px;font-size:17px}
-a{color:#087653}
+body {
+  font-family: Arial;
+  background: #f2f6f3;
+  padding: 20px;
+}
+.box {
+  max-width: 400px;
+  margin: 50px auto;
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 3px 15px #ddd;
+}
+h2 {
+  text-align: center;
+  color: #087443;
+}
+input, button {
+  width: 100%;
+  padding: 14px;
+  margin: 10px 0;
+  box-sizing: border-box;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+}
+button {
+  background: #087443;
+  color: white;
+  border: none;
+}
+#message {
+  text-align: center;
+}
+a {
+  color: #087443;
+}
 </style>
 </head>
+
 <body>
+
 <div class="box">
-<h1>فزعتك</h1>
-<p>أهلاً بعودتك</p>
-<form onsubmit="event.preventDefault();alert('سيتم تفعيل تسجيل الدخول بعد ربط قاعدة البيانات');">
-<input type="email" placeholder="البريد الإلكتروني" required>
-<input type="password" placeholder="كلمة المرور" required>
-<button type="submit">تسجيل الدخول</button>
-</form>
-<p><a href="register.html">إنشاء حساب جديد</a></p>
-<p><a href="index.html">العودة للرئيسية</a></p>
+  <h2>تسجيل الدخول إلى فزعتك</h2>
+
+  <form id="loginForm">
+    <input type="email" id="email"
+    placeholder="البريد الإلكتروني" required>
+
+    <input type="password" id="password"
+    placeholder="كلمة المرور" required>
+
+    <button type="submit" id="loginBtn">
+      تسجيل الدخول
+    </button>
+  </form>
+
+  <p id="message"></p>
+
+  <p style="text-align:center">
+    ليس لديك حساب؟
+    <a href="register.html">إنشاء حساب جديد</a>
+  </p>
 </div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+
+<script>
+document.getElementById("loginForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const message = document.getElementById("message");
+  const button = document.getElementById("loginBtn");
+
+  button.disabled = true;
+  message.textContent = "جاري تسجيل الدخول...";
+
+  try {
+    const { data, error } = await supabaseClient.auth.signInWithPassword({
+      email,
+      password
+    });
+
+    if (error) throw error;
+
+    message.style.color = "green";
+    message.textContent = "تم تسجيل الدخول بنجاح!";
+
+    setTimeout(() => {
+      window.location.href = "index.html";
+    }, 1200);
+
+  } catch (error) {
+    message.style.color = "red";
+    message.textContent = "تعذر تسجيل الدخول: " + error.message;
+  } finally {
+    button.disabled = false;
+  }
+});
+</script>
+
 </body>
 </html>
