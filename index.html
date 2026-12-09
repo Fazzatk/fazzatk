@@ -3,172 +3,115 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>فزعتك | خدماتك في مكان واحد</title>
-
+<title>فزعتك | خدماتك أقرب</title>
 <style>
-* {
-  box-sizing: border-box;
-}
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f5f8f6;
-  color: #222;
-}
-header {
-  background: #087443;
-  color: white;
-  padding: 18px 5%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-.logo {
-  font-size: 27px;
-  font-weight: bold;
-}
-nav a {
-  color: white;
-  text-decoration: none;
-  margin: 5px 8px;
-}
-.hero {
-  background: linear-gradient(135deg,#087443,#0b9b61);
-  color: white;
-  text-align: center;
-  padding: 65px 20px;
-}
-.hero h1 {
-  font-size: 35px;
-  margin-bottom: 12px;
-}
-.hero p {
-  font-size: 18px;
-  line-height: 1.8;
-}
-.buttons a {
-  display: inline-block;
-  background: white;
-  color: #087443;
-  padding: 13px 25px;
-  margin: 10px;
-  border-radius: 9px;
-  text-decoration: none;
-  font-weight: bold;
-}
-section {
-  padding: 35px 6%;
-}
-h2 {
-  text-align: center;
-  color: #087443;
-}
-.services {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(140px,1fr));
-  gap: 15px;
-}
-.card {
-  background: white;
-  padding: 25px 12px;
-  text-align: center;
-  border-radius: 12px;
-  box-shadow: 0 2px 10px #ddd;
-}
-.card span {
-  font-size: 35px;
-}
-.card h3 {
-  font-size: 16px;
-}
-.urgent {
-  background: #fff0ed;
-  border: 2px solid #e64b35;
-  border-radius: 15px;
-  text-align: center;
-  padding: 25px;
-  margin: 20px 0;
-}
-.urgent a {
-  display: inline-block;
-  background: #df3d2c;
-  color: white;
-  padding: 12px 25px;
-  border-radius: 8px;
-  text-decoration: none;
-}
-footer {
-  background: #064d30;
-  color: white;
-  text-align: center;
-  padding: 25px;
-}
-@media(max-width:500px) {
-  .hero h1 {font-size: 27px;}
-  header {justify-content: center;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Tahoma,Arial,sans-serif;background:#f7f8f5;color:#183b30}
+header{background:#103c30;color:white;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.logo{font-size:27px;font-weight:bold;color:#e4bd69}
+nav a{color:white;text-decoration:none;margin:0 10px;font-size:14px}
+.btn{display:inline-block;background:#d8ae58;color:#17392e;padding:12px 23px;border-radius:9px;text-decoration:none;font-weight:bold;border:0}
+.hero{background:linear-gradient(120deg,#103c30,#1b5845);color:white;text-align:center;padding:75px 20px}
+.hero h1{font-size:38px;margin-bottom:18px}
+.hero p{font-size:17px;color:#e5e9e5;line-height:2;margin-bottom:25px}
+.search{max-width:550px;margin:25px auto 0;display:flex;background:white;border-radius:10px;padding:6px}
+.search input{flex:1;min-width:0;border:0;padding:12px;outline:none;font-size:15px}
+section{padding:55px 6%}
+.title{text-align:center;font-size:27px;margin-bottom:12px}
+.subtitle{text-align:center;color:#777;margin-bottom:35px}
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px}
+.card{background:white;border:1px solid #eee;border-radius:13px;padding:25px 10px;text-align:center;box-shadow:0 4px 15px #00000008}
+.icon{font-size:35px;margin-bottom:13px}
+.card h3{font-size:16px}
+.urgent{background:#103c30;color:white;text-align:center;border-radius:18px;padding:40px 20px}
+.urgent h2{font-size:27px;margin-bottom:15px}
+.urgent p{line-height:2;margin-bottom:22px;color:#e5e9e5}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
+.feature{background:white;padding:24px;border-radius:12px;text-align:center}
+.feature h3{margin-bottom:10px}
+.feature p{color:#777;line-height:1.8;font-size:14px}
+footer{background:#0b2d24;color:white;text-align:center;padding:30px 15px;line-height:2}
+footer span{color:#e4bd69}
+@media(max-width:600px){
+.hero h1{font-size:29px}
+nav{width:100%;text-align:center}
+nav a{margin:5px}
 }
 </style>
 </head>
-
 <body>
 
 <header>
-  <div class="logo">فزعتك</div>
-  <nav>
-    <a href="index.html">الرئيسية</a>
-    <a href="login.html">دخول</a>
-    <a href="register.html">حساب جديد</a>
-  </nav>
+<div class="logo">فزعتك ✦</div>
+<nav>
+<a href="#services">الخدمات</a>
+<a href="#about">عن فزعتك</a>
+<a href="login.html">تسجيل الدخول</a>
+<a href="register.html">حساب جديد</a>
+</nav>
 </header>
 
 <div class="hero">
-  <h1>فزعتك توصلك وين ما كنت</h1>
-  <p>منصة تجمعك بمقدمي الخدمات في جميع مناطق المملكة العربية السعودية.</p>
-
-  <div class="buttons">
-    <a href="login.html">اطلب خدمة</a>
-    <a href="register.html">سجل كمقدم خدمة</a>
-  </div>
+<h1>تحتاج فزعة؟ حنا نوصلك</h1>
+<p>منصة فزعتك تجمعك بأفضل مقدمي الخدمات في جميع مناطق المملكة العربية السعودية.</p>
+<a class="btn" href="register.html">ابدأ الآن</a>
+<div class="search">
+<input type="text" placeholder="وش الخدمة اللي تحتاجها؟">
+<a class="btn" href="#services">ابحث</a>
+</div>
 </div>
 
-<section>
-  <h2>وش تحتاج اليوم؟</h2>
+<section id="services">
+<h2 class="title">خدماتنا</h2>
+<p class="subtitle">اختر الخدمة اللي تحتاجها</p>
+<div class="services">
 
-  <div class="services">
-    <div class="card"><span>🔧</span><h3>السباكة</h3></div>
-    <div class="card"><span>⚡</span><h3>الكهرباء</h3></div>
-    <div class="card"><span>❄️</span><h3>التكييف</h3></div>
-    <div class="card"><span>🚗</span><h3>خدمات السيارات</h3></div>
-    <div class="card"><span>🧹</span><h3>التنظيف</h3></div>
-    <div class="card"><span>🚚</span><h3>النقل والتوصيل</h3></div>
-    <div class="card"><span>🎨</span><h3>الدهانات</h3></div>
-    <div class="card"><span>🛠️</span><h3>الصيانة العامة</h3></div>
-  </div>
+<div class="card"><div class="icon">🔧</div><h3>السباكة</h3></div>
+<div class="card"><div class="icon">⚡</div><h3>الكهرباء</h3></div>
+<div class="card"><div class="icon">🖌️</div><h3>الدهانات</h3></div>
+<div class="card"><div class="icon">❄️</div><h3>التكييف</h3></div>
+<div class="card"><div class="icon">🧹</div><h3>التنظيف</h3></div>
+<div class="card"><div class="icon">🚚</div><h3>النقل</h3></div>
+<div class="card"><div class="icon">🛠️</div><h3>الصيانة</h3></div>
+<div class="card"><div class="icon">🏠</div><h3>خدمات منزلية</h3></div>
+
+</div>
 </section>
 
 <section>
-  <div class="urgent">
-    <h2 style="color:#df3d2c">🚨 فزعة عاجلة</h2>
-    <p>عندك مشكلة وتحتاج أحد يساعدك بسرعة؟</p>
-    <a href="login.html">اطلب فزعة عاجلة</a>
-  </div>
+<div class="urgent">
+<h2>🚨 فزعة عاجلة</h2>
+<p>عندك مشكلة تحتاج حل سريع؟ سجل طلبك وابحث عن مقدم خدمة يساعدك.</p>
+<a class="btn" href="login.html">اطلب فزعة عاجلة</a>
+</div>
 </section>
 
-<section>
-  <h2>ليش تختار فزعتك؟</h2>
-  <div class="services">
-    <div class="card">🇸🇦<h3>جميع مناطق المملكة</h3></div>
-    <div class="card">🤝<h3>تواصل مع مقدمي الخدمات</h3></div>
-    <div class="card">⭐<h3>سهولة طلب الخدمات</h3></div>
-  </div>
+<section id="about">
+<h2 class="title">ليش تختار فزعتك؟</h2>
+<p class="subtitle">خدمات أسهل وتجربة أفضل</p>
+<div class="features">
+<div class="feature">
+<div class="icon">📍</div>
+<h3>جميع مناطق المملكة</h3>
+<p>نطمح لتوفير الخدمات في مختلف مدن ومحافظات السعودية.</p>
+</div>
+<div class="feature">
+<div class="icon">🤝</div>
+<h3>سهولة التواصل</h3>
+<p>منصة تجمع العملاء بمقدمي الخدمات في مكان واحد.</p>
+</div>
+<div class="feature">
+<div class="icon">⚡</div>
+<h3>فزعة عاجلة</h3>
+<p>خيار مخصص للطلبات التي تحتاج استجابة سريعة.</p>
+</div>
+</div>
 </section>
 
 <footer>
-  <h3>فزعتك</h3>
-  <p>فزعتك أقرب لك</p>
-  <p>© 2026 جميع الحقوق محفوظة</p>
+<h2><span>فزعتك</span></h2>
+<p>فزعتك أقرب مما تتوقع 💚</p>
+<p>© 2026 جميع الحقوق محفوظة لفزعتك</p>
 </footer>
 
 </body>
