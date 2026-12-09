@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إنشاء حساب | فزعتك</title>
+<style>
+body{font-family:Arial;background:#f3f7f5;margin:0;padding:20px;color:#174b3c}
+.box{max-width:420px;margin:35px auto;background:white;padding:25px;border-radius:18px;box-shadow:0 3px 15px #ddd}
+h1{text-align:center;color:#087653}
+p{text-align:center;color:#777}
+label{display:block;margin-top:18px}
+input,select{width:100%;padding:13px;margin-top:8px;border:1px solid #ddd;border-radius:9px;box-sizing:border-box;font-size:16px}
+button{width:100%;padding:15px;margin-top:25px;background:#087653;color:white;border:0;border-radius:10px;font-size:17px}
+a{color:#087653}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>فزعتك</h1>
+<p>أنشئ حسابك وابدأ معنا</p>
+
+<form id="registerForm">
+<label>الاسم الكامل</label>
+<input type="text" id="name" required placeholder="اكتب اسمك">
+
+<label>رقم الجوال</label>
+<input type="tel" id="phone" required placeholder="05xxxxxxxx">
+
+<label>البريد الإلكتروني</label>
+<input type="email" id="email" required placeholder="example@email.com">
+
+<label>كلمة المرور</label>
+<input type="password" id="password" required minlength="8" placeholder="8 أحرف على الأقل">
+
+<label>نوع الحساب</label>
+<select id="type" required>
+<option value="">اختر نوع الحساب</option>
+<option value="customer">عميل</option>
+<option value="provider">مقدم خدمة</option>
+</select>
+
+<button type="submit">إنشاء حساب</button>
+</form>
+
+<p><a href="index.html">العودة للرئيسية</a></p>
+</div>
+<script>
+document.getElementById('registerForm').addEventListener('submit',function(e){
+e.preventDefault();
+alert('سيتم تفعيل التسجيل بعد ربط قاعدة البيانات');
+});
+</script>
+</body>
+</html>
